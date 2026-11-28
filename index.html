@@ -1,125 +1,130 @@
-<!doctype html>
-<html lang="ms">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>MATHOPIA — Midnight Academy</title>
 <style>
-:root{--bg:#090b12;--panel:#151a27;--gold:#e8c77a;--muted:#aab0c2;--green:#70c99b;--red:#e35b68}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#252238,#090b12 55%);color:#f4f0e8;font:16px system-ui,Arial}
-header{padding:22px 16px;text-align:center;border-bottom:1px solid #ffffff20;background:#080a10}
-h1{margin:0;color:var(--gold);letter-spacing:4px;font-size:clamp(27px,7vw,44px)}header p{color:var(--muted);margin:7px}
-main{max-width:950px;margin:auto;padding:15px}.stats{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
-.stat,.card{background:#151a27;border:1px solid #ffffff20;border-radius:15px;padding:13px}
-.stat{flex:1;min-width:85px;text-align:center}.stat b{display:block;color:var(--gold);font-size:20px}
-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
-button,select{border:1px solid #ffffff30;border-radius:10px;padding:11px 14px;background:#282d40;color:white;font-weight:650;cursor:pointer}
-button:hover{border-color:var(--gold)}button.primary{background:#8a6530;border-color:var(--gold)}button:disabled{opacity:.5}
-.hidden{display:none}.gold{color:var(--gold)}.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.option{display:block;width:100%;text-align:left;margin:8px 0;background:#202638}
-.room{min-height:170px;border-radius:14px;background:linear-gradient(#171a2b,#090b12);display:grid;place-items:center;text-align:center;padding:18px;border:1px solid #ffffff20}
-.big{font-size:48px}input{background:#0d111c;color:white;border:1px solid #ffffff30;border-radius:8px;padding:10px;width:100%;margin:6px 0}
-#game{height:440px;position:relative;overflow:hidden;border:2px solid #8a6530;border-radius:12px;background:#05060b;perspective:600px;touch-action:pan-y}
-#scene{position:absolute;inset:0;background:linear-gradient(#090d19 0%,#171522 55%,#21180f 100%);overflow:hidden}
-.ceiling{position:absolute;left:20%;top:0;width:60%;height:40%;background:#171925;clip-path:polygon(0 0,100% 0,75% 100%,25% 100%)}
-.floor{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(#211c1b,#08090d);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
-.wall{position:absolute;top:0;bottom:0;width:35%;background:repeating-linear-gradient(90deg,#282832 0 35px,#20202b 36px 70px);border:2px solid #49413a}
-.left{left:0;clip-path:polygon(0 0,100% 22%,100% 80%,0 100%)}.right{right:0;clip-path:polygon(0 22%,100% 0,100% 100%,0 80%)}
-#door{position:absolute;left:42%;top:25%;width:16%;height:55%;background:linear-gradient(90deg,#26170f,#563b25,#24170f);border:5px solid #80613c;box-shadow:0 0 20px #000}
-#monster{position:absolute;left:47%;top:35%;font-size:clamp(42px,10vw,68px);filter:brightness(.55);transition:all .35s;z-index:3}
-#message{position:absolute;bottom:12px;left:8px;right:8px;text-align:center;color:var(--gold);z-index:5;text-shadow:0 2px 5px black}
-#overlay{display:none;position:absolute;inset:0;background:#8d0000cc;z-index:10;place-items:center;text-align:center;font-size:30px;font-weight:900}
-.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
-#feedback,#escapefeedback{min-height:28px;margin:10px 0;font-weight:700}
-footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
+:root{--bg:#080b13;--panel:#111827;--gold:#e8c77a;--muted:#9aa5b8;--red:#ff5268}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f1e8;font-family:system-ui,Arial;overflow:hidden}
+#game{position:fixed;inset:0;background:#05070c}canvas{display:block}
+#hud{position:absolute;inset:0;pointer-events:none}
+.top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pill{background:#0b101dcc;border:1px solid #d6b66a66;border-radius:12px;padding:8px 12px;font-size:12px;backdrop-filter:blur(8px)}
+#objective{position:absolute;top:70px;left:50%;transform:translateX(-50%);text-align:center;width:min(90%,440px);background:#0b101dcc;border:1px solid #d6b66a66;border-radius:12px;padding:10px}
+#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:23px;color:#f8e5ad;text-shadow:0 0 8px #fff}
+#hint{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);background:#0b101de8;border:1px solid #d6b66a88;padding:10px 16px;border-radius:10px;text-align:center;display:none}
+#controls{position:absolute;inset:auto 0 14px;display:flex;justify-content:space-between;align-items:end;padding:0 16px;pointer-events:none}
+#stick{width:124px;height:124px;border-radius:50%;border:2px solid #e8c77a88;background:#0b101d88;position:relative;pointer-events:auto;touch-action:none}
+#knob{position:absolute;width:48px;height:48px;left:36px;top:36px;border-radius:50%;background:#e8c77a99;border:2px solid #ffe9ae}
+.actions{display:flex;gap:10px;pointer-events:auto}
+.actions button{width:62px;height:62px;border-radius:50%;border:1px solid #e8c77a;background:#111827dd;color:#ffe7a4;font-weight:800;touch-action:none}
+#overlay{position:absolute;inset:0;background:#05070cf2;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+.modal{max-width:480px;width:100%;background:#111827;border:1px solid #d7b66a88;border-radius:20px;padding:25px;box-shadow:0 20px 80px #000}
+h1{color:var(--gold);letter-spacing:3px;margin:0 0 8px;font-size:clamp(27px,6vw,42px)}
+p{color:#b8c1d0;line-height:1.5}.mainbtn{background:linear-gradient(135deg,#f2d58e,#b68b3d);border:0;border-radius:12px;padding:14px 22px;font-weight:900;color:#17130b;font-size:15px;margin:6px;cursor:pointer}
+.subbtn{background:#202a3c;border:1px solid #56627a;color:#fff;border-radius:12px;padding:12px 16px;font-weight:700}
+#quiz{position:absolute;inset:0;background:#05070ceF;display:none;align-items:center;justify-content:center;padding:20px}
+#qbox{width:min(440px,100%);background:#111827;border:1px solid #e8c77a99;border-radius:18px;padding:22px}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+#answers button{background:#202a3c;color:white;border:1px solid #68758c;border-radius:10px;padding:13px;font-size:16px}
+#toast{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);font-size:20px;font-weight:900;text-align:center;text-shadow:0 2px 10px #000;display:none}
+@media(min-width:800px){#controls{opacity:.35}#controls:hover{opacity:1}}
 </style>
 </head>
 <body>
-<header><h1>MATHOPIA</h1><p>THE MIDNIGHT ACADEMY · Learn. Escape. Build.</p></header>
-<main>
-<div class="stats">
-<div class="stat">COINS<b id="coins">0</b></div><div class="stat">XP<b id="xp">0</b></div><div class="stat">LEVEL<b id="level">1</b></div>
+<div id="game"></div>
+<div id="hud">
+ <div class="top">
+  <div class="pill">✦ MATHOPIA <span id="level">LV 1</span><br>COINS: <span id="coins">0</span> · XP: <span id="xp">0</span></div>
+  <div class="pill" id="health">♥ ALERT: LOW</div>
+ </div>
+ <div id="objective">MISSION 01 — Find the exit door</div>
+ <div id="crosshair">+</div><div id="hint"></div>
+ <div id="toast"></div>
+ <div id="controls">
+  <div id="stick"><div id="knob"></div></div>
+  <div class="actions"><button id="run">RUN</button><button id="use">USE</button></div>
+ </div>
 </div>
-<nav>
-<button class="primary" onclick="show('home')">Home</button><button onclick="show('math')">Math Lab</button><button onclick="show('escape')">Escape Room</button><button onclick="show('house')">My Estate</button>
-</nav>
-<section id="home" class="card">
-<div class="room"><div><div class="big">🏚️</div><h2>Welcome to the Midnight Academy</h2><p class="muted">Solve mathematics challenges, collect coins and restore your mysterious estate.</p><button class="primary" onclick="show('math')">START LEARNING</button></div></div>
-<h3 class="gold">Your mission</h3><p>Complete maths questions to earn XP and coins. Use your rewards to upgrade your house. Explore the escape room and find the exit!</p>
-</section>
-<section id="math" class="card hidden">
-<h2 class="gold">Math Lab</h2><p class="muted">Pilih semester dan bab. Set latihan contoh.</p>
-<div class="grid"><label>Semester<select id="semester" onchange="newQuestion()"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></label>
-<label>Bab<select id="chapter" onchange="newQuestion()"><option>1</option><option>2</option><option>5</option><option>8</option><option>9</option><option>10</option></select></label></div>
-<div class="card"><div class="muted" id="qnum">Question</div><h3 id="question">Loading...</h3><div id="options"></div><div id="feedback"></div><button onclick="newQuestion()">Next question ↻</button></div>
-<p class="muted">Jawapan betul: +10 coins dan +20 XP.</p>
-</section>
-<section id="escape" class="card hidden">
-<h2 class="gold">Escape Room: Forgotten Academy</h2>
-<p class="muted">Gunakan butang untuk bergerak dalam koridor. Cari pintu keluar dan jawab soalan matematik.</p>
-<div id="game"><div id="scene"><div class="ceiling"></div><div class="wall left"></div><div class="wall right"></div><div class="floor"></div><div id="door"></div><div id="monster">👤</div></div><div id="message">Cari jalan keluar. Penjaga sedang meronda...</div><div id="overlay"><div>CAUGHT!<br><button onclick="restartRoom()">TRY AGAIN</button></div></div></div>
-<div class="controls"><button onclick="move(-1)">◀ LEFT</button><button onclick="move(1)">RIGHT ▶</button><button onclick="interact()">INTERACT</button><button onclick="hideInLocker()">🗄️ HIDE</button></div>
-<div class="card"><b>Door lock challenge</b><p id="escapeq">Solve 2x + 4 = 14</p><div id="escapeopts"></div><div id="escapefeedback"></div><button onclick="escapeNext()">Try another room</button></div>
-<p class="muted">Tip: bergerak terlalu banyak akan menarik perhatian penjaga.</p>
-</section>
-<section id="house" class="card hidden">
-<h2 class="gold">My Estate</h2><div class="room"><div><div class="big" id="houseicon">🏚️</div><h2 id="housename">Abandoned Cottage</h2><p id="housedesc">Your renovation journey starts here.</p></div></div>
-<div class="grid">
-<div class="card"><h3>🪑 Armchair</h3><p>Cost: 20 coins</p><button onclick="buy('Armchair',20)">Buy</button></div>
-<div class="card"><h3>🕯️ Chandelier</h3><p>Cost: 35 coins</p><button onclick="buy('Chandelier',35)">Buy</button></div>
-<div class="card"><h3>🌷 Garden</h3><p>Cost: 50 coins</p><button onclick="buy('Garden',50)">Buy</button></div>
-<div class="card"><h3>🏊 Pool</h3><p>Cost: 80 coins</p><button onclick="buy('Pool',80)">Buy</button></div>
-<div class="card"><h3>🏰 Mansion upgrade</h3><p>Cost: 100 coins</p><button onclick="upgrade()">Upgrade house</button></div>
-</div><p id="housefeedback"></p><p class="muted">Owned: <span id="owned">Nothing yet</span></p>
-</section>
-</main><footer>MATHOPIA · Matriculation Mathematics Adventure</footer>
-<script>
-const bank={
-"1":[
-{q:"Solve 2x + 5 = 17.",o:["x = 5","x = 6","x = 7","x = 11"],a:1,e:"2x = 12, therefore x = 6."},
-{q:"If f(x) = 3x² − 2, find f(2).",o:["8","10","12","14"],a:1,e:"f(2) = 3(4) − 2 = 10."},
-{q:"Simplify (x³)(x⁴).",o:["x⁷","x¹²","x","2x⁷"],a:0,e:"Add the indices: 3 + 4 = 7."},
-{q:"Solve x² − 9 = 0.",o:["x = 3 only","x = −3 only","x = ±3","x = 9"],a:2,e:"x² = 9, so x = ±3."}],
-"2":[
-{q:"Find the gradient of y = 4x − 7.",o:["−7","4","7","−4"],a:1,e:"The gradient is 4."},
-{q:"Differentiate y = 5x³.",o:["5x²","10x","15x²","15x³"],a:2,e:"dy/dx = 15x²."},
-{q:"Evaluate ∫ 6x dx.",o:["3x² + C","6x² + C","6 + C","x⁶ + C"],a:0,e:"The integral is 3x² + C."}],
-"5":[
-{q:"Find the determinant of [[2,1],[3,4]].",o:["5","8","11","−5"],a:0,e:"(2)(4) − (1)(3) = 5."},
-{q:"The diagonal entries of a 2 × 2 identity matrix are:",o:["0, 0","1, 1","1, 0","0, 1"],a:1,e:"Identity matrix diagonal entries are ones."}],
-"8":[
-{q:"If sin θ = 1/2 and θ is acute, θ equals:",o:["30°","45°","60°","90°"],a:0,e:"sin 30° = 1/2."},
-{q:"Convert 180° to radians.",o:["π/2","π","2π","π/4"],a:1,e:"180° = π radians."}],
-"9":[
-{q:"The mean of 2, 4, 6 and 8 is:",o:["4","5","6","8"],a:1,e:"Mean = 20/4 = 5."},
-{q:"A fair coin is tossed once. Probability of a head is:",o:["0","1/4","1/2","1"],a:2,e:"Two equally likely outcomes."}],
-"10":[
-{q:"If log₁₀ 100 = x, find x.",o:["1","2","10","100"],a:1,e:"10² = 100."},
-{q:"Simplify 2³ × 2².",o:["2⁵","2⁶","4⁵","2"],a:0,e:"Add indices: 2⁵."}]
-};
-let coins=Number(localStorage.getItem('mcoins')||0),xp=Number(localStorage.getItem('mxp')||0),idx=-1,escapeCount=0,houseLevel=0,owned=JSON.parse(localStorage.getItem('mowned')||'[]'),threat=0,position=0,locked=false;
-function stats(){document.getElementById('coins').textContent=coins;document.getElementById('xp').textContent=xp;document.getElementById('level').textContent=1+Math.floor(xp/100);localStorage.setItem('mcoins',coins);localStorage.setItem('mxp',xp);localStorage.setItem('mowned',JSON.stringify(owned))}
-function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='math')newQuestion();if(id==='escape'&&!document.getElementById('escapeopts').children.length)escapeNext()}
-function newQuestion(){let ch=document.getElementById('chapter').value,arr=bank[ch]||bank["1"];idx=(idx+1)%arr.length;let q=arr[idx];document.getElementById('qnum').textContent='Semester '+document.getElementById('semester').value+' · Chapter '+ch;document.getElementById('question').textContent=q.q;let box=document.getElementById('options');box.innerHTML='';document.getElementById('feedback').textContent='';q.o.forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>answer(i,q,b);box.appendChild(b)})}
-function answer(i,q,b){let f=document.getElementById('feedback');if(i===q.a){f.style.color='var(--green)';f.textContent='Correct! +10 coins, +20 XP. '+q.e;coins+=10;xp+=20;stats();document.querySelectorAll('#options button').forEach(x=>x.disabled=true)}else{f.style.color='var(--red)';f.textContent='Not quite — try again! '+q.e}}
-const escapeQs=[
-{q:'Differentiate x².',o:['x','2x','x²','2'],a:1},
-{q:'Solve 3x = 21.',o:['6','7','8','9'],a:1},
-{q:'Evaluate 2³ + 4.',o:['8','10','12','16'],a:2},
-{q:'Find the value of 5².',o:['10','15','20','25'],a:3},
-{q:'Solve x + 9 = 14.',o:['3','4','5','6'],a:2}
-];
-function escapeNext(){escapeCount++;threat=0;position=0;locked=false;document.getElementById('overlay').style.display='none';document.getElementById('roomtitle')?.replaceChildren();let q=escapeQs[(escapeCount-1)%escapeQs.length];document.getElementById('escapeq').textContent='Room '+escapeCount+': '+q.q;document.getElementById('message').textContent='A locked door blocks your way...';document.getElementById('monster').textContent=['👤','🤡','🎩'][((escapeCount-1)%3)];document.getElementById('monster').style.left='47%';document.getElementById('door').style.left='42%';let box=document.getElementById('escapeopts');box.innerHTML='';document.getElementById('escapefeedback').textContent='';q.o.forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.textContent=v;b.onclick=()=>escapeAnswer(i,q);box.appendChild(b)})}
-function escapeAnswer(i,q){let f=document.getElementById('escapefeedback');if(i===q.a){if(!locked){f.style.color='var(--green)';f.textContent='Door unlocked! +15 coins and +25 XP';coins+=15;xp+=25;stats();locked=true;threat=0;document.getElementById('message').textContent='The door opens. You escaped this room!';document.getElementById('door').style.boxShadow='0 0 30px #e8c77a'}else f.textContent='You already unlocked this door.'}else{f.style.color='var(--red)';f.textContent='Wrong answer! The caretaker heard you.';threat++;chase()}}
-function move(dir){if(locked){document.getElementById('message').textContent='Door open! Try another room.';return}position=Math.max(-2,Math.min(2,position+dir));document.getElementById('door').style.left=(42+position*5)+'%';document.getElementById('message').textContent='Your footsteps echo through the corridor...';threat++;chase()}
-function chase(){let m=document.getElementById('monster');m.style.left=(47+Math.min(threat*5,40))+'%';m.style.filter='brightness('+(0.5+threat*.1)+')';if(threat>=5){document.getElementById('message').textContent='THE CARETAKER FOUND YOU!';document.getElementById('overlay').style.display='grid';m.textContent='😱'}}
-function restartRoom(){threat=0;position=0;document.getElementById('overlay').style.display='none';document.getElementById('monster').textContent='👤';document.getElementById('monster').style.left='47%';document.getElementById('door').style.left='42%';document.getElementById('message').textContent='Checkpoint restored. Try another route.'}
-function interact(){document.getElementById('message').textContent=locked?'The exit is open.':'A locked door. Solve the maths challenge below!'}
-function hideInLocker(){if(locked){document.getElementById('message').textContent='The corridor is clear.';return}threat=Math.max(0,threat-2);document.getElementById('monster').style.left='47%';document.getElementById('message').textContent='You hide in the locker. The footsteps fade...';}
-function buy(n,c){let f=document.getElementById('housefeedback');if(coins<c){f.textContent='Not enough coins. Complete more maths questions!';return}coins-=c;owned.push(n);f.textContent=n+' added to your estate!';document.getElementById('owned').textContent=owned.join(', ');stats()}
-function upgrade(){let f=document.getElementById('housefeedback');if(coins<100){f.textContent='You need 100 coins. Keep practising!';return}if(houseLevel>=4){f.textContent='Your estate is already fully upgraded!';return}coins-=100;houseLevel++;let names=['Cozy Manor','Grand Estate','Gothic Mansion','Royal Estate'],icons=['🏡','🏛️','🏰','👑'];document.getElementById('housename').textContent=names[houseLevel-1];document.getElementById('houseicon').textContent=icons[houseLevel-1];document.getElementById('housedesc').textContent='Your estate has been upgraded!';f.textContent='Congratulations! Your house has levelled up.';stats()}
-document.getElementById('owned').textContent=owned.length?owned.join(', '):'Nothing yet';
-stats();newQuestion();escapeNext();
+<div id="overlay">
+ <div class="modal">
+  <h1>MATHOPIA</h1><div style="color:#e8c77a;letter-spacing:4px;font-size:12px">MIDNIGHT ACADEMY</div>
+  <p>A first-person 3D escape simulation. Explore the academy, solve math locks and avoid the shadow roaming the halls.</p>
+  <p style="font-size:12px">PC: WASD to move · mouse to look · E to interact · Shift to run<br>Phone: left joystick to move · drag the screen to look · USE / RUN buttons</p>
+  <button class="mainbtn" id="start">ENTER THE ACADEMY</button>
+ </div>
+</div>
+<div id="quiz"><div id="qbox"><div style="color:#e8c77a;font-size:12px;letter-spacing:2px">SECURITY LOCK</div><h2 id="question">Solve to unlock</h2><div id="answers"></div><p id="feedback"></p></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const $=id=>document.getElementById(id);
+let scene,camera,renderer,clock,started=false,locked=false,coins=+(localStorage.getItem('mathopia_coins')||0),xp=+(localStorage.getItem('mathopia_xp')||0),level=1;
+let yaw=0,pitch=0,move={x:0,y:0},running=false,enemy,enemySpeed=1.65,door,doorOpen=false,nearDoor=false,gameOver=false,steps=0;
+const colliders=[],walls=[],keys={};
+const questions=[['12 × 8 = ?', ['86','96','108','88'],1],['√144 = ?', ['10','11','12','14'],2],['Solve: 3x = 27', ['6','8','9','12'],2],['15% of 200 = ?', ['20','25','30','35'],2],['Area of 9 × 7 = ?', ['56','63','72','79'],1]];
+function save(){localStorage.setItem('mathopia_coins',coins);localStorage.setItem('mathopia_xp',xp);$('coins').textContent=coins;$('xp').textContent=xp;$('level').textContent='LV '+(1+Math.floor(xp/100))}
+function box(w,h,d,x,y,z,color,material=true){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.8}));m.position.set(x,y,z);scene.add(m);return m}
+function build(){
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x070b14);scene.fog=new THREE.Fog(0x070b14,8,38);
+ camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.1,100);camera.position.set(0,1.65,7);
+ renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;$('game').appendChild(renderer.domElement);
+ clock=new THREE.Clock();scene.add(new THREE.HemisphereLight(0x8294b5,0x17101a,1.3));
+ const light=new THREE.PointLight(0xffd58a,18,17);light.position.set(0,3.4,0);scene.add(light);
+ const light2=new THREE.PointLight(0x506bba,10,13);light2.position.set(-7,2.7,-9);scene.add(light2);
+ // academy corridor and connected side rooms
+ box(30,.2,44,0,-.12,-10,0x202a36);box(30,.2,44,0,4.2,-10,0x111824);
+ box(.3,4,44,-5,2,-10,0x303744);box(.3,4,44,5,2,-10,0x303744);
+ for(let z=-31;z<12;z+=7){box(10,.12,.16,0,3.65,z,0x8b7549);let lamp=new THREE.PointLight(0xffd28a,5,7);lamp.position.set(0,3.4,z);scene.add(lamp)}
+ // side-room partitions with openings
+ for(let z=-27;z<8;z+=9){box(10,4,.25,0,2,z,0x252e3a)}
+ // visible doors / gate
+ door=box(2.2,3,.28,0,1.5,-27,0x9c7540);door.userData.gate=true;
+ // room props
+ for(let i=0;i<7;i++){let z=-4-i*4.5;box(.8,1.1,.8,-3.8,.55,z,0x4a3c32);box(.9,.12,.9,-3.8,1.15,z,0xb38c52)}
+ // exit portal
+ box(2.5,3,.25,0,1.5,-38,0x5c4931);
+ // shadow enemy
+ enemy=new THREE.Group();let body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.9,4,8),new THREE.MeshStandardMaterial({color:0x090a10,roughness:1}));body.position.y=1;enemy.add(body);
+ let head=new THREE.Mesh(new THREE.SphereGeometry(.34,12,10),new THREE.MeshStandardMaterial({color:0x15131c}));head.position.y=1.85;enemy.add(head);
+ for(let x of [-.13,.13]){let eye=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),new THREE.MeshBasicMaterial({color:0xff334c}));eye.position.set(x,1.9,-.29);enemy.add(eye)}
+ enemy.position.set(3,0,-22);scene.add(enemy);
+ // floating objective marker
+ let ring=new THREE.Mesh(new THREE.TorusGeometry(.7,.045,8,32),new THREE.MeshBasicMaterial({color:0xe8c77a}));ring.position.set(0,2.2,-27);scene.add(ring);
+}
+function start(){build();started=true;$('overlay').style.display='none';save();animate()}
+$('start').onclick=()=>{start();if(innerWidth>700)renderer.domElement.requestPointerLock?.()};
+document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer?.domElement);
+document.addEventListener('mousemove',e=>{if(locked){yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=Math.max(-1.2,Math.min(1.2,pitch))}});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')interact()});
+document.addEventListener('keyup',e=>keys[e.code]=false);
+let lookTouch=null;
+rendererTouchSetup();
+function rendererTouchSetup(){const el=$('game');el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&e.clientX>innerWidth*.38)lookTouch={x:e.clientX,y:e.clientY,id:e.pointerId}});el.addEventListener('pointermove',e=>{if(lookTouch&&e.pointerId===lookTouch.id){yaw-=(e.clientX-lookTouch.x)*.006;pitch-=(e.clientY-lookTouch.y)*.005;pitch=Math.max(-1.2,Math.min(1.2,pitch));lookTouch={x:e.clientX,y:e.clientY,id:e.pointerId}}});el.addEventListener('pointerup',()=>lookTouch=null)}
+const stick=$('stick'),knob=$('knob');let stickId=null;
+stick.addEventListener('pointerdown',e=>{stickId=e.pointerId;stick.setPointerCapture(stickId);stickMove(e)});
+stick.addEventListener('pointermove',e=>{if(e.pointerId===stickId)stickMove(e)});
+function stickMove(e){let r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.min(38,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);move.x=Math.cos(a)*len/38;move.y=-Math.sin(a)*len/38;knob.style.transform=`translate(${Math.cos(a)*len}px,${Math.sin(a)*len}px)`}
+function resetStick(){stickId=null;move={x:0,y:0};knob.style.transform='translate(0,0)'}
+stick.addEventListener('pointerup',resetStick);stick.addEventListener('pointercancel',resetStick);
+$('run').onpointerdown=()=>running=true;$('run').onpointerup=()=>running=false;$('run').onpointercancel=()=>running=false;$('use').onclick=interact;
+function showToast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1600)}
+function interact(){if(!started||gameOver)return;if(nearDoor&&!doorOpen){openQuiz();return}if(doorOpen&&camera.position.z<-29){coins+=20;xp+=40;save();showToast('MISSION COMPLETE  +20 COINS  +40 XP');setTimeout(()=>location.reload(),1800)}}
+function openQuiz(){let q=questions[Math.floor(Math.random()*questions.length)];$('question').textContent=q[0];$('answers').innerHTML='';$('feedback').textContent='Answer correctly to unlock the gate.';$('quiz').style.display='flex';q[1].forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{if(i===q[2]){doorOpen=true;door.visible=false;coins+=10;xp+=20;save();$('feedback').textContent='Correct! Gate unlocked.';setTimeout(()=>$('quiz').style.display='none',650)}else{$('feedback').textContent='Not quite. Try again!'}};$('answers').appendChild(b)})}
+function animate(){if(!started)return;requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);
+ camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;
+ let forward=(keys.KeyW?1:0)-(keys.KeyS?1:0)+move.y,side=(keys.KeyD?1:0)-(keys.KeyA?1:0)+move.x;
+ let speed=(running||keys.ShiftLeft?5.1:2.8)*dt;
+ let dir=new THREE.Vector3(side,0,-forward);dir.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);if(dir.length()>1)dir.normalize();
+ let nx=camera.position.x+dir.x*speed,nz=camera.position.z+dir.z*speed;
+ camera.position.x=THREE.MathUtils.clamp(nx,-4.35,4.35);camera.position.z=THREE.MathUtils.clamp(nz,-39,10);camera.position.y=1.65;
+ nearDoor=Math.abs(camera.position.z+27)<2.5&&Math.abs(camera.position.x)<2.5&&!doorOpen;
+ if(nearDoor){$('hint').style.display='block';$('hint').textContent='PRESS USE / E — SOLVE THE MATH LOCK'}else{$('hint').style.display='none'}
+ if(!doorOpen&&camera.position.z<-28&&Math.abs(camera.position.x)<1.5)camera.position.z=-28.2;
+ // enemy pursues once player enters the deeper corridor
+ if(camera.position.z<0){let target=new THREE.Vector3(camera.position.x,0,camera.position.z),ep=new THREE.Vector3(enemy.position.x,0,enemy.position.z),d=target.clone().sub(ep);if(d.length()>.8){d.normalize();enemy.position.addScaledVector(d,enemySpeed*dt)}enemy.lookAt(camera.position.x,1,camera.position.z);$('health').textContent='♥ ALERT: '+(d.length()<4?'HIGH':'MEDIUM');if(ep.distanceTo(target)<1.15){showToast('CAUGHT! Returning to entrance…');camera.position.set(0,1.65,7);enemy.position.set(3,0,-22);yaw=0;pitch=0}}
+ if(camera.position.z<-35&&doorOpen){coins+=20;xp+=40;save();showToast('MISSION COMPLETE!');started=false;$('overlay').style.display='flex';$('overlay').querySelector('h1').textContent='MISSION CLEAR';$('overlay').querySelector('p').textContent='You escaped Midnight Academy. Your coins and XP are saved.'}
+ renderer.render(scene,camera)}
+addEventListener('resize',()=>{if(camera&&renderer){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}});
+save();
 </script>
-</body>
-</html>
+</body></html>
