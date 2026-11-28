@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MATHOPIA — Midnight Academy</title>
+<style>
+:root{--bg:#090b12;--panel:#151a27;--gold:#e8c77a;--muted:#aab0c2;--red:#b84c58;--green:#70c99b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#252238,#090b12 55%);color:#f4f0e8;font:16px system-ui,Arial}
+header{padding:22px 16px;text-align:center;border-bottom:1px solid #ffffff20;background:#080a10cc}
+h1{margin:0;color:var(--gold);letter-spacing:4px;font-size:clamp(27px,7vw,44px)}header p{margin:7px 0 0;color:var(--muted)}
+main{max-width:900px;margin:auto;padding:18px}.stats{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.stat,.card{background:#151a27;border:1px solid #ffffff20;border-radius:15px;padding:13px}
+.stat{flex:1;min-width:90px;text-align:center}.stat b{display:block;color:var(--gold);font-size:20px}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+button,select{border:1px solid #ffffff30;border-radius:10px;padding:11px 14px;background:#282d40;color:white;font-weight:650;cursor:pointer}
+button:hover{border-color:var(--gold)}button.primary{background:#8a6530;border-color:var(--gold)}button:disabled{opacity:.5;cursor:not-allowed}
+.card{margin:12px 0;padding:18px}.hidden{display:none}.muted{color:var(--muted)}.gold{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.option{display:block;width:100%;text-align:left;margin:8px 0;background:#202638}
+#feedback{min-height:28px;margin:12px 0;font-weight:700}.room{min-height:170px;border-radius:14px;background:linear-gradient(#171a2b,#090b12);display:grid;place-items:center;text-align:center;padding:18px;border:1px solid #ffffff20}
+.big{font-size:48px}.progress{height:9px;background:#34394b;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:var(--gold);width:0}
+input{background:#0d111c;color:white;border:1px solid #ffffff30;border-radius:8px;padding:10px;width:100%;margin:6px 0}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
+</style></head>
+<body>
+<header><h1>MATHOPIA</h1><p>THE MIDNIGHT ACADEMY · Learn. Escape. Build.</p></header>
+<main>
+<div class="stats">
+ <div class="stat">COINS<b id="coins">0</b></div><div class="stat">XP<b id="xp">0</b></div><div class="stat">LEVEL<b id="level">1</b></div>
+</div>
+<nav>
+<button class="primary" onclick="show('home')">Home</button><button onclick="show('math')">Math Lab</button><button onclick="show('escape')">Escape Room</button><button onclick="show('house')">My Estate</button>
+</nav>
+<section id="home" class="card">
+ <div class="room"><div><div class="big">🏚️</div><h2>Welcome to the Midnight Academy</h2><p class="muted">Solve mathematics challenges, collect coins and restore your mysterious estate.</p><button class="primary" onclick="show('math')">START LEARNING</button></div></div>
+ <h3 class="gold">Your mission</h3><p>Complete maths questions to earn XP and coins. Use your rewards to upgrade your house. Explore the escape room and find the exit!</p>
+</section>
+<section id="math" class="card hidden">
+ <h2 class="gold">Math Lab</h2><p class="muted">Pilih semester dan bab. Soalan ini ialah set latihan contoh; tambah soalan daripada modul rasmi untuk bank soalan lengkap.</p>
+ <div class="grid"><label>Semester<select id="semester" onchange="newQuestion()"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></label>
+ <label>Bab<select id="chapter" onchange="newQuestion()"><option>1</option><option>2</option><option>5</option><option>8</option><option>9</option><option>10</option></select></label></div>
+ <div class="card"><div class="muted" id="qnum">Question 1</div><h3 id="question">Loading...</h3><div id="options"></div><div id="feedback"></div><button onclick="newQuestion()">Next question ↻</button></div>
+ <p class="muted">Correct answer: +10 coins and +20 XP. You can retry as many times as you need.</p>
+</section>
+<section id="escape" class="card hidden">
+ <h2 class="gold">Escape Room: Forgotten Academy</h2>
+ <div class="room"><div><div class="big" id="villain">👤</div><h3 id="roomtitle">The Caretaker is somewhere nearby...</h3><p id="roomtext">Find the key by solving the maths lock.</p></div></div>
+ <p><b>Door lock challenge</b></p><p id="escapeq">What is the derivative of x²?</p>
+ <div id="escapeopts"></div><div id="escapefeedback"></div>
+ <button onclick="hideInLocker()">🗄️ Hide in locker</button> <button onclick="escapeNext()">Try another room</button>
+ <p class="muted">This is a suspense puzzle prototype. Being caught sends you back to the checkpoint.</p>
+</section>
+<section id="house" class="card hidden">
+ <h2 class="gold">My Estate</h2><div class="room"><div><div class="big" id="houseicon">🏚️</div><h2 id="housename">Abandoned Cottage</h2><p id="housedesc">Your renovation journey starts here.</p></div></div>
+ <div class="grid">
+ <div class="card"><h3>🪑 Armchair</h3><p>Cost: 20 coins</p><button onclick="buy('Armchair',20)">Buy</button></div>
+ <div class="card"><h3>🕯️ Chandelier</h3><p>Cost: 35 coins</p><button onclick="buy('Chandelier',35)">Buy</button></div>
+ <div class="card"><h3>🌷 Garden</h3><p>Cost: 50 coins</p><button onclick="buy('Garden',50)">Buy</button></div>
+ <div class="card"><h3>🏊 Pool</h3><p>Cost: 80 coins</p><button onclick="buy('Pool',80)">Buy</button></div>
+ <div class="card"><h3>🏰 Mansion upgrade</h3><p>Cost: 100 coins</p><button onclick="upgrade()">Upgrade house</button></div>
+ </div><p id="housefeedback"></p><p class="muted">Owned: <span id="owned">Nothing yet</span></p>
+</section>
+</main><footer>MATHOPIA · Matriculation Mathematics Adventure</footer>
+<script>
+const bank={
+"1":[
+{q:"Solve 2x + 5 = 17.",o:["x = 5","x = 6","x = 7","x = 11"],a:1,e:"2x = 12, therefore x = 6."},
+{q:"If f(x) = 3x² − 2, find f(2).",o:["8","10","12","14"],a:1,e:"f(2) = 3(4) − 2 = 10."},
+{q:"Simplify (x³)(x⁴).",o:["x⁷","x¹²","x","2x⁷"],a:0,e:"When multiplying powers with the same base, add indices."},
+{q:"Solve x² − 9 = 0.",o:["x = 3 only","x = −3 only","x = ±3","x = 9"],a:2,e:"x² = 9, so x = ±3."}],
+"2":[
+{q:"Find the gradient of y = 4x − 7.",o:["−7","4","7","−4"],a:1,e:"For y = mx + c, the gradient is m = 4."},
+{q:"Differentiate y = 5x³.",o:["5x²","10x","15x²","15x³"],a:2,e:"dy/dx = 5(3)x² = 15x²."},
+{q:"Evaluate ∫ 6x dx.",o:["3x² + C","6x² + C","6 + C","x⁶ + C"],a:0,e:"∫6x dx = 6(x²/2) + C = 3x² + C."}],
+"5":[
+{q:"What is the determinant of [[2,1],[3,4]]?",o:["5","8","11","−5"],a:0,e:"Determinant = (2)(4) − (1)(3) = 5."},
+{q:"For a 2 × 2 identity matrix I, its diagonal entries are:",o:["0, 0","1, 1","1, 0","0, 1"],a:1,e:"The identity matrix has ones on the main diagonal."}],
+"8":[
+{q:"If sin θ = 1/2 and θ is acute, θ equals:",o:["30°","45°","60°","90°"],a:0,e:"sin 30° = 1/2."},
+{q:"Convert 180° to radians.",o:["π/2","π","2π","π/4"],a:1,e:"180° = π radians."}],
+"9":[
+{q:"The mean of 2, 4, 6 and 8 is:",o:["4","5","6","8"],a:1,e:"Mean = (2+4+6+8)/4 = 5."},
+{q:"A fair coin is tossed once. Probability of a head is:",o:["0","1/4","1/2","1"],a:2,e:"There are two equally likely outcomes."}],
+"10":[
+{q:"If log₁₀ 100 = x, find x.",o:["1","2","10","100"],a:1,e:"10² = 100, so x = 2."},
+{q:"Simplify 2³ × 2².",o:["2⁵","2⁶","4⁵","2"],a:0,e:"Add indices: 2^(3+2) = 2⁵."}]
+};
+let coins=Number(localStorage.getItem('mcoins')||0),xp=Number(localStorage.getItem('mxp')||0),idx=0,escapeCount=0,houseLevel=0,owned=[];
+function stats(){document.getElementById('coins').textContent=coins;document.getElementById('xp').textContent=xp;document.getElementById('level').textContent=1+Math.floor(xp/100);localStorage.setItem('mcoins',coins);localStorage.setItem('mxp',xp)}
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='math')newQuestion();if(id==='escape')escapeNext()}
+function newQuestion(){let ch=document.getElementById('chapter').value,arr=bank[ch]||bank["1"];idx=(idx+1)%arr.length;let q=arr[idx];document.getElementById('qnum').textContent='Semester '+document.getElementById('semester').value+' · Chapter '+ch;document.getElementById('question').textContent=q.q;let box=document.getElementById('options');box.innerHTML='';document.getElementById('feedback').textContent='';q.o.forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>answer(i,q);box.appendChild(b)})}
+function answer(i,q){let f=document.getElementById('feedback');if(i===q.a){f.style.color='var(--green)';f.textContent='Correct! +10 coins, +20 XP. '+q.e;coins+=10;xp+=20;stats();document.querySelectorAll('#options button').forEach(b=>b.disabled=true)}else{f.style.color='#ff929c';f.textContent='Not quite — try again! Hint: '+q.e}}
+function escapeNext(){escapeCount++;document.getElementById('roomtitle').textContent=['The Caretaker is somewhere nearby...','A clown shadow moves in the corridor...','The old Headmaster guards the exit...'][escapeCount%3];document.getElementById('villain').textContent=['👤','🤡','🎩'][escapeCount%3];let qs=[{q:'Differentiate x².',o:['x','2x','x²','2'],a:1},{q:'Solve 3x = 21.',o:['6','7','8','9'],a:1},{q:'Evaluate 2³ + 4.',o:['8','10','12','16'],a:2}];let q=qs[escapeCount%3];document.getElementById('escapeq').textContent=q.q;let box=document.getElementById('escapeopts');box.innerHTML='';document.getElementById('escapefeedback').textContent='';q.o.forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.textContent=v;b.onclick=()=>{let f=document.getElementById('escapefeedback');if(i===q.a){f.textContent='Door unlocked! +15 coins and +25 XP';f.style.color='var(--green)';coins+=15;xp+=25;stats()}else{f.textContent='The lock stays closed. Try again!';f.style.color='#ff929c'}};box.appendChild(b)})}
+function hideInLocker(){document.getElementById('roomtitle').textContent='You are hiding in the locker. The footsteps fade...';document.getElementById('villain').textContent='🚪';document.getElementById('roomtext').textContent='Take a moment, then solve the lock to escape.'}
+function buy(n,c){let f=document.getElementById('housefeedback');if(coins<c){f.textContent='Not enough coins yet. Complete more maths questions!';return}coins-=c;owned.push(n);f.textContent=n+' added to your estate!';document.getElementById('owned').textContent=owned.join(', ');stats()}
+function upgrade(){let f=document.getElementById('housefeedback');if(coins<100){f.textContent='You need 100 coins. Keep practising!';return}coins-=100;houseLevel=Math.min(houseLevel+1,4);let names=['Cozy Manor','Grand Estate','Gothic Mansion','Royal Estate'];let icons=['🏡','🏛️','🏰','👑'];document.getElementById('housename').textContent=names[houseLevel-1];document.getElementById('houseicon').textContent=icons[houseLevel-1];document.getElementById('housedesc').textContent='Your estate has been upgraded!';f.textContent='Congratulations! Your house has levelled up.';stats()}
+stats();newQuestion();
+</script></body></html>
